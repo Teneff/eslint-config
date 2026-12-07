@@ -1,0 +1,28 @@
+{
+  // Type-checks everything (src, tests, config files). tsconfig.build.json emits dist/.
+  "compilerOptions": {
+    "target": "es2024",
+    "lib": ["es2024"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+
+    // Sources run directly in Node (tests, eslint.config.js) via type stripping,
+    // so only erasable syntax is allowed and imports use `.ts` extensions.
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "test", "*.ts"],
+  "exclude": ["test/fixture"]
+}
