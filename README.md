@@ -2,16 +2,16 @@
 
 Shared [ESLint](https://eslint.org) flat config and [Prettier](https://prettier.io) config for TypeScript projects: Node services and React (Vite) apps.
 
-| Files                               | Rules                                                                                          |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `**/*.{js,ts,tsx}`                  | `@eslint/js` recommended, `typescript-eslint` strict + stylistic (type-checked)                |
-| `**/*.js`                           | Type-checked rules turned off                                                                  |
-| `**/*.test.{ts,tsx}`                | `@vitest/eslint-plugin` recommended                                                            |
-| `src/**/*.{ts,tsx}` (`/react` only) | `eslint-plugin-react-hooks` recommended, `eslint-plugin-react-refresh` (Vite), browser globals |
-| `**/*.json`                         | `@eslint/json` recommended (JSONC for `tsconfig*.json` and `.vscode/*.json`)                   |
-| `**/*.md`                           | `@eslint/markdown` recommended (GitHub Flavored Markdown)                                      |
-| `**/*.{yml,yaml}`                   | `eslint-plugin-yml` recommended, layout rules off; empty keys allowed in GitHub workflows      |
-| All of the above                    | `eslint-plugin-prettier`: Prettier differences are lint errors, fixed by `--fix`               |
+| Files                               | Rules                                                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `**/*.{js,ts,tsx}`                  | `@eslint/js` recommended, `typescript-eslint` strict + stylistic (type-checked)                                                      |
+| `**/*.js`                           | Type-checked rules turned off                                                                                                        |
+| `**/*.test.{ts,tsx}`                | `@vitest/eslint-plugin` recommended                                                                                                  |
+| `src/**/*.{ts,tsx}` (`/react` only) | `eslint-plugin-react-hooks` recommended, `eslint-plugin-react-refresh` (Vite), `eslint-plugin-jsx-a11y` recommended, browser globals |
+| `**/*.json`                         | `@eslint/json` recommended (JSONC for `tsconfig*.json` and `.vscode/*.json`)                                                         |
+| `**/*.md`                           | `@eslint/markdown` recommended (GitHub Flavored Markdown)                                                                            |
+| `**/*.{yml,yaml}`                   | `eslint-plugin-yml` recommended, layout rules off; empty keys allowed in GitHub workflows                                            |
+| All of the above                    | `eslint-plugin-prettier`: Prettier differences are lint errors, fixed by `--fix`                                                     |
 
 ## Install
 
@@ -21,6 +21,14 @@ pnpm add -D @teneff/eslint-config eslint prettier typescript \
 ```
 
 Requires Node.js 22.18 or later and ESLint 10.
+
+`eslint-plugin-jsx-a11y` (used by the React config) declares ESLint 9 at most but works with ESLint 10. To silence pnpm's peer dependency warning, add this to `pnpm-workspace.yaml`:
+
+```yaml
+peerDependencyRules:
+  allowedVersions:
+    'eslint-plugin-jsx-a11y>eslint': '10'
+```
 
 ## ESLint
 

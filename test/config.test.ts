@@ -60,6 +60,7 @@ describe('node', () => {
 
   it('leaves React rules off', async () => {
     expect(await ruleIds('src/App.tsx')).toEqual([])
+    expect(await ruleIds('src/Image.tsx')).toEqual([])
   })
 })
 
@@ -71,6 +72,10 @@ function reactConfig(options: Partial<ReactPresetOptions> = {}): Linter.Config[]
 describe('react', () => {
   it('applies React rules to src/', async () => {
     expect(await ruleIds('src/App.tsx', reactConfig())).toEqual(['react-hooks/rules-of-hooks'])
+  })
+
+  it('applies accessibility rules', async () => {
+    expect(await ruleIds('src/Image.tsx', reactConfig())).toEqual(['jsx-a11y/alt-text'])
   })
 
   it('applies React rules to custom files', async () => {

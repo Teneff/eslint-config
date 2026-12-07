@@ -3,7 +3,7 @@
   "compilerOptions": {
     "target": "es2024",
     "module": "nodenext",
-    "jsx": "react-jsx",
+    "jsx": "preserve",
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
