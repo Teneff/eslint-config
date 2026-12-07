@@ -1,0 +1,13 @@
+{
+  // Comments are allowed here (JSONC).
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["src"]
+}
