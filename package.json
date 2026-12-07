@@ -1,6 +1,6 @@
 {
   "name": "@teneff/eslint-config",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shared ESLint flat config and Prettier config for TypeScript, Node and React projects",
   "keywords": [
     "eslint",
